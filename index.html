@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GYT CCTV User Story</title>
+<meta name="description" content="How a port safety team uses GYT CCTV across all 11 detections: the people, the five-step workflow, one shift on the terminal, and the user stories with acceptance criteria.">
+<meta property="og:title" content="GYT CCTV User Story">
+<meta property="og:description" content="How a port safety team uses GYT CCTV across all 11 detections: the people, the five-step workflow, one shift on the terminal, and the user stories with acceptance criteria.">
+<meta property="og:image" content="img/frame-oil-spill.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 19 72 72'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23E35A35'/%3E%3Cstop offset='1' stop-color='%23D23A70'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M33 29H74V70' fill='none' stroke='%23D12C7B' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 55.5H47V79' fill='none' stroke='url(%23g)' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a control-room shift log. A dark camera-wall hero, then the workflow as numbered steps, then one shift as a timestamped log. */
+:root {
+  --paper: #f3f4f6;
+  --sheet: #ffffff;
+  --ink: #14161a;
+  --muted: #5b616b;
+  --line: #dde0e5;
+  --signal: #d4143c;
+  --signal-soft: #fbe4e9;
+  --wall: #0e1013;
+  --wall-2: #1a1d22;
+  --wall-ink: #eef0f3;
+  --wall-muted: #9aa1ab;
+  --ok: #1f9d55;
+  --warn: #e0620d;
+  --obs: #e8b200;
+  --off: #9aa1ab;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121418; --sheet: #1a1d22; --ink: #eceef1; --muted: #a3a9b2; --line: #2c3037;
+    --signal: #ff3d62; --signal-soft: #3a1820; --wall: #08090b; --wall-2: #16191d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121418; --sheet: #1a1d22; --ink: #eceef1; --muted: #a3a9b2; --line: #2c3037;
+  --signal: #ff3d62; --signal-soft: #3a1820; --wall: #08090b; --wall-2: #16191d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--body); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; font-weight: 600; }
+h3 { font-size: 22px; line-height: 1.2; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--signal); }
+.lede { color: var(--muted); font-size: 18px; max-width: 62ch; }
+section { padding-block: clamp(56px, 8vw, 96px); }
+.head { display: grid; gap: 14px; margin-bottom: 40px; }
+
+/* ── hero: the camera wall ── */
+.hero { background: var(--wall); color: var(--wall-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 0px); }
+.hero .wrap { padding-block: 28px 64px; }
+.bar { display: flex; align-items: center; gap: 12px; padding-bottom: 36px; font: 500 13px/1 var(--mono); color: var(--wall-muted); }
+.mark { width: 30px; height: 30px; border-radius: 8px; background: var(--signal); position: relative; flex: none; }
+.mark::before { content: ""; position: absolute; left: 8px; top: 8px; width: 15px; height: 5px; background: #fff; }
+.mark::after { content: ""; position: absolute; left: 18px; top: 8px; width: 5px; height: 15px; background: #fff; }
+.logo { flex: none; display: block; }
+.bar b { color: var(--wall-ink); font: 600 15px/1 var(--body); }
+.bar .spacer { flex: 1; }
+.live { display: inline-flex; align-items: center; gap: 8px; }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); animation: blink 1.4s steps(2, start) infinite; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 6vw, 70px); line-height: 1; font-weight: 700; }
+.hero h1 em { font-style: normal; color: var(--signal); }
+.hero .lede { color: var(--wall-muted); margin-top: 22px; }
+.facts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 34px; }
+.facts div { display: grid; gap: 2px; }
+.facts strong { font: 600 34px/1 var(--display); font-variant-numeric: tabular-nums; }
+.facts span { font: 400 13px/1.3 var(--body); color: var(--wall-muted); }
+
+.wall { display: grid; gap: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.tile { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: var(--wall-2); outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .3s; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) brightness(.9); transition: opacity .5s; }
+.tile .tc { position: absolute; left: 6px; bottom: 5px; font: 500 10px/1 var(--mono); color: #fff; text-shadow: 0 1px 2px #000; }
+.tile .id { position: absolute; left: 6px; top: 5px; font: 500 10px/1 var(--mono); color: #fff; background: rgba(0,0,0,.55); padding: 2px 5px; border-radius: 2px; }
+.tile.alerting { outline-color: var(--signal); }
+.tile.alerting::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(212,20,60,.28)); animation: sweep 1.2s ease-out; }
+.feed { display: grid; gap: 6px; min-height: 236px; align-content: start; }
+.alert { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 6px; background: var(--wall-2); border-left: 3px solid var(--signal); animation: slidein .45s ease-out; }
+.alert .pri { font: 600 11px/1 var(--mono); padding: 4px 6px; border-radius: 3px; background: var(--signal); color: #fff; }
+.alert .pri.p2 { background: var(--warn); }
+.alert .pri.p3 { background: var(--obs); color: #14161a; }
+.alert strong { display: block; font: 600 14px/1.25 var(--body); color: var(--wall-ink); }
+.alert span { font: 400 12px/1.3 var(--mono); color: var(--wall-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.alert time { font: 500 12px/1 var(--mono); color: var(--wall-muted); }
+.alert:nth-child(n+2) { opacity: .72; }
+.alert:nth-child(n+3) { opacity: .48; }
+
+/* ── problem ── */
+.problem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.compare { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--sheet); }
+.compare div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 18px; border-top: 1px solid var(--line); }
+.compare div:first-child { border-top: 0; }
+.compare b { font: 500 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+/* ── people ── */
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.person { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: grid; gap: 12px; align-content: start; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 600 15px/1 var(--body); }
+.person .role { font: 500 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.story { font-size: 15px; color: var(--ink); }
+.story q { quotes: none; }
+.story b { font-weight: 600; }
+
+/* ── workflow ── */
+.steps { display: grid; gap: 72px; position: relative; }
+.step { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 44px; align-items: center; }
+.step:nth-child(even) .shot { order: -1; }
+.step .num { font: 600 13px/1 var(--mono); color: var(--signal); display: flex; align-items: center; gap: 10px; }
+.step .num::after { content: ""; height: 1px; width: 48px; background: var(--signal); transform-origin: left; animation: grow .9s ease-out both; }
+.step .text { display: grid; gap: 14px; }
+.step .as { font-size: 15px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+.step .as b { font-weight: 600; }
+.step ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; font-size: 15px; }
+.gain { font: 500 14px/1.45 var(--body); color: var(--ink); display: flex; gap: 10px; }
+.gain::before { content: "+"; font: 600 14px/1.45 var(--mono); color: var(--ok); }
+.shot { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--sheet); box-shadow: 0 18px 40px -24px rgba(20,22,26,.45); }
+.shot img { display: block; width: 100%; height: auto; }
+.ring { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px solid var(--signal); animation: ping 2.2s ease-out infinite; pointer-events: none; }
+.ring::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: var(--signal); }
+.tag { position: absolute; font: 600 12px/1 var(--body); background: var(--ink); color: var(--paper); padding: 7px 9px; border-radius: 4px; white-space: nowrap; }
+.healths { display: flex; flex-wrap: wrap; gap: 14px; font: 500 13px/1 var(--body); }
+.healths span { display: inline-flex; align-items: center; gap: 6px; }
+.healths i { width: 10px; height: 10px; border-radius: 50%; }
+
+/* ── the shift ── */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chips button { font: 500 14px/1 var(--body); padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chips button:focus-visible, .chip:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.log { display: grid; gap: 0; border-left: 2px solid var(--line); margin-left: 64px; }
+.entry { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 0 0 48px 32px; align-items: start; }
+.entry::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--sheet); border: 2px solid var(--signal); }
+.entry time { position: absolute; left: -76px; top: 2px; font: 500 14px/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry .frame { position: relative; border-radius: 6px; overflow: hidden; background: var(--wall); }
+.entry .frame img { display: block; width: 100%; height: auto; }
+.entry .frame::after { content: ""; position: absolute; left: 0; right: 0; height: 30%; top: -30%; background: linear-gradient(180deg, transparent, rgba(212,20,60,.22), transparent); }
+.entry.seen .frame::after { animation: scan 1.6s ease-out 1; }
+.entry .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 12px/1 var(--mono); color: var(--muted); }
+.pill { font: 600 11px/1 var(--mono); padding: 4px 7px; border-radius: 3px; color: #fff; background: var(--signal); }
+.pill.p2 { background: var(--warn); }
+.pill.p3 { background: var(--obs); color: #14161a; }
+.entry .body { display: grid; gap: 12px; }
+.flow { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.flow li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; }
+.flow li b { font: 500 12px/1.75 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.entry[hidden] { display: none; }
+
+/* ── changes ── */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 14px 18px; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--paper); }
+td:first-child { font-weight: 600; white-space: nowrap; }
+td.after { color: var(--ink); }
+td.before { color: var(--muted); }
+
+/* ── stories ── */
+.backlog td:nth-child(2) { min-width: 260px; }
+.backlog td:nth-child(3) { min-width: 300px; color: var(--muted); }
+.backlog ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 28px 40px; color: var(--muted); font-size: 13px; display: grid; gap: 6px; }
+
+@keyframes blink { to { opacity: .15; } }
+@keyframes slidein { from { transform: translateY(-10px); opacity: 0; } to { transform: none; } }
+@keyframes sweep { from { opacity: 1; } to { opacity: .6; } }
+@keyframes ping { 0% { transform: scale(.6); opacity: 1; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes scan { from { top: -30%; } to { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@media (max-width: 860px) {
+  .hero-grid, .problem, .step { grid-template-columns: minmax(0, 1fr); }
+  .step:nth-child(even) .shot { order: 0; }
+  .people { grid-template-columns: minmax(0, 1fr); }
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .log { margin-left: 8px; }
+  .entry time { position: static; display: block; margin-bottom: -8px; }
+  .compare div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (max-width: 480px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile:nth-child(n+5) { display: none; } }
+
+html { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar"><svg class="logo" viewBox="14 19 72 72" width="40" height="40" role="img" aria-label="GYTWorkz"><defs><linearGradient id="gyt-small" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E35A35"/><stop offset="1" stop-color="#D23A70"/></linearGradient></defs><path d="M33 29 H74 V70" fill="none" stroke="#D12C7B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 55.5 H47 V79" fill="none" stroke="url(#gyt-small)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><b>GYT CCTV</b> Monitoring<span class="spacer"></span><span class="live"><i aria-hidden="true"></i>North Quay Terminal · live</span></div>
+    <div class="hero-grid">
+      <div>
+        <h1>Every camera watched. <em>Every alert with proof.</em></h1>
+        <p class="lede">How a port safety team uses GYT CCTV to turn 676 cameras into a handful of alerts that matter, from setting up a camera to closing the incident.</p>
+        <div class="facts">
+          <div><strong>676</strong><span>cameras on one map</span></div>
+          <div><strong>11</strong><span>hazards watched for</span></div>
+          <div><strong>3–5</strong><span>looks a second, per camera</span></div>
+        </div>
+      </div>
+      <div class="wall" aria-label="A camera wall raising alerts as they happen">
+        <div class="tiles" id="tiles"></div>
+        <div class="feed" id="feed" aria-live="off"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap problem">
+      <div class="head" style="margin:0">
+        <p class="eyebrow">The problem</p>
+        <h2>A terminal has hundreds of cameras and a few people to watch them</h2>
+        <p class="lede">An operator can follow a handful of screens at a time. The rest of the footage is looked at after something has gone wrong, if at all. Near misses, spills and people in the wrong place go unseen until they turn into incidents.</p>
+      </div>
+      <div class="compare" aria-label="What changes">
+        <div><b>Today</b><p>Operators cycle through screens and hope to catch the moment.</p></div>
+        <div><b>With GYT CCTV</b><p>Every camera is analysed several times a second. The operator only sees the moments that break a rule, each with a picture, a box around what was seen, and how sure the system is.</p></div>
+        <div><b>Result</b><p>People react while the hazard is still there, and every alert leaves a record.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">The people</p>
+        <h2>Three roles, one screen</h2>
+      </div>
+      <div class="people">
+        <article class="person">
+          <span class="avatar" aria-hidden="true">PN</span>
+          <h3>Priya Nair</h3>
+          <span class="role">Safety admin</span>
+          <p class="story">As a safety admin, I want to set up each camera and choose what it watches for, <b>so that the rules match how each part of the terminal really works.</b></p>
+        </article>
+        <article class="person">
+          <span class="avatar" aria-hidden="true">CR</span>
+          <h3>Control-room operator</h3>
+          <span class="role">On shift, at the console</span>
+          <p class="story">As an operator, I want to be told the moment something unsafe happens, with the picture to prove it, <b>so that I can act in seconds instead of searching video later.</b></p>
+        </article>
+        <article class="person">
+          <span class="avatar" aria-hidden="true">SV</span>
+          <h3>Shift supervisor</h3>
+          <span class="role">On the quay and in the yard</span>
+          <p class="story">As a supervisor, I want the right alert to reach me with where and what, <b>so that I can send someone or stop the work before anyone gets hurt.</b></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">The workflow</p>
+        <h2>From a camera on the map to a closed alert</h2>
+        <p class="lede">Five steps. Priya does the first three once per camera; the system and the shift team repeat the last two all day.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="text">
+            <span class="num">STEP 1</span>
+            <h3>See the whole terminal at a glance</h3>
+            <p class="as">As an operator, I want every camera on one map with its health, <b>so that I know where to look first.</b></p>
+            <ul>
+              <li>All 676 cameras sit on an aerial map of the terminal, grouped into five areas.</li>
+              <li>Each dot shows its health. Hovering shows the camera's picture and status.</li>
+            </ul>
+            <div class="healths"><span><i style="background:var(--signal)"></i>Critical</span><span><i style="background:var(--warn)"></i>Warning</span><span><i style="background:var(--obs)"></i>Observation</span><span><i style="background:var(--ok)"></i>Normal</span><span><i style="background:var(--off)"></i>Offline</span></div>
+            <p class="gain">A dead camera or an open alert stands out among hundreds, without opening a single feed.</p>
+          </div>
+          <figure class="shot" style="margin:0">
+            <img src="img/camera-management.webp" alt="Camera Management: an aerial map of the terminal with a coloured dot for every camera, totals for online, needing attention and offline, and the five areas listed on the right" width="1600" height="1210" loading="lazy">
+            <span class="ring" style="left:42%;top:54%"></span>
+            <span class="tag" style="left:46%;top:46%">Critical camera</span>
+          </figure>
+        </article>
+
+        <article class="step">
+          <div class="text">
+            <span class="num">STEP 2</span>
+            <h3>Connect a camera and draw what matters</h3>
+            <p class="as">As a safety admin, I want to draw zones on the camera's own picture, <b>so that the system watches the hose deck, the walkway or the fence, and not the whole view.</b></p>
+            <ul>
+              <li>Connect the stream, then draw an area or a line straight on the live picture.</li>
+              <li>Give the zone a name and a purpose, such as restricted area or walkway.</li>
+            </ul>
+            <p class="gain">Setup takes minutes and needs no vendor visit. Change the zone when the work moves.</p>
+          </div>
+          <figure class="shot" style="margin:0">
+            <img src="img/camera-setup.webp" alt="Camera setup for the fuel hose quay: a red restricted area drawn over the quay deck under the hose" width="1600" height="1000" loading="lazy">
+            <span class="ring" style="left:26%;top:60%"></span>
+            <span class="tag" style="left:30%;top:52%">Zone drawn on the picture</span>
+          </figure>
+        </article>
+
+        <article class="step">
+          <div class="text">
+            <span class="num">STEP 3</span>
+            <h3>Choose what to watch for</h3>
+            <p class="as">As a safety admin, I want to pick the hazard and tune how sure and how steady it must be, <b>so that alerts are real and the team trusts them.</b></p>
+            <ul>
+              <li>Eleven hazards: people, vehicles, fire and spills.</li>
+              <li>Each rule sets how long the hazard must last, how sure the detector must be, and how soon it may alert again.</li>
+              <li>Use-case settings where they matter: the speed limit, the crowd limit, how close is too close.</li>
+            </ul>
+            <p class="gain">Fewer false alarms, so alerts are not ignored.</p>
+          </div>
+          <figure class="shot" style="margin:0">
+            <img src="img/rules.webp" alt="The rules list: each rule with its hazard, cameras, priority and whether it is on" width="1600" height="1000" loading="lazy">
+            <span class="ring" style="left:30%;top:36%"></span>
+            <span class="tag" style="left:34%;top:28%">One rule per hazard</span>
+          </figure>
+        </article>
+
+        <article class="step">
+          <div class="text">
+            <span class="num">STEP 4</span>
+            <h3>The system watches and raises the alert</h3>
+            <p class="as">As an operator, I want an alert only when a rule is broken, with the picture and a box around what was seen, <b>so that I can judge it in one look.</b></p>
+            <ul>
+              <li>Every camera is analysed 3 to 5 times a second.</li>
+              <li>An alert carries the camera, the zone, the time, the snapshot with the detection box and how sure the system is.</li>
+              <li>The priority decides how loud it is and who hears about it.</li>
+            </ul>
+            <p class="gain">Seconds from the event to the screen, with the evidence attached.</p>
+          </div>
+          <figure class="shot" style="margin:0">
+            <img src="img/frame-oil-spill.webp" alt="Snapshot from the fuel hose quay: an oil spill under the hose, boxed in red and labelled 100 per cent" width="1200" height="671" loading="lazy">
+            <span class="ring" style="left:22%;top:86%"></span>
+          </figure>
+        </article>
+
+        <article class="step">
+          <div class="text">
+            <span class="num">STEP 5</span>
+            <h3>Review, act and close</h3>
+            <p class="as">As a supervisor, I want to confirm the alert, act on it and record what was done, <b>so that every incident ends with a clear record.</b></p>
+            <ul>
+              <li>Review the snapshot or the live view, then Report it or mark it a False alarm.</li>
+              <li>The overview shows what is open, by priority and by area.</li>
+              <li>False alarms tell the admin which rule needs tuning.</li>
+            </ul>
+            <p class="gain">A full trail for audits and toolbox talks, without anyone writing it up from memory.</p>
+          </div>
+          <figure class="shot" style="margin:0">
+            <img src="img/overview.webp" alt="The overview: open alerts by priority, the latest alerts with their snapshots, and the cameras that need attention" width="1600" height="1000" loading="lazy">
+            <span class="ring" style="left:22%;top:40%"></span>
+            <span class="tag" style="left:26%;top:32%">Open alerts, by priority</span>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">One shift at North Quay</p>
+        <h2>Eleven hazards, eleven alerts, one day</h2>
+        <p class="lede">An illustrative shift. Each picture is a real detection made by GYT CCTV on a sample camera: the box, the label and the confidence are the system's own.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Show alerts about">
+        <button type="button" class="chip" data-f="all" aria-pressed="true">All 11</button>
+        <button type="button" class="chip" data-f="people" aria-pressed="false">People</button>
+        <button type="button" class="chip" data-f="vehicles" aria-pressed="false">Vehicles</button>
+        <button type="button" class="chip" data-f="site" aria-pressed="false">Fire and spills</button>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What changes</p>
+        <h2>Before and after GYT CCTV</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">With GYT CCTV</th></tr></thead>
+          <tbody>
+            <tr><td>Watching</td><td class="before">A few screens at a time, by eye.</td><td class="after">Every camera analysed 3 to 5 times a second, day and night.</td></tr>
+            <tr><td>Finding out</td><td class="before">After the fact, from a report or a complaint.</td><td class="after">An alert on screen within seconds, with the priority set by the rule.</td></tr>
+            <tr><td>Evidence</td><td class="before">Hours of video to search.</td><td class="after">Snapshot, detection box, camera, zone, time and confidence on every alert.</td></tr>
+            <tr><td>Camera health</td><td class="before">A blank screen found by chance.</td><td class="after">Offline and degraded cameras flagged on the map.</td></tr>
+            <tr><td>Setup</td><td class="before">Fixed by an installer.</td><td class="after">Zones and rules drawn and tuned by the safety team, in minutes.</td></tr>
+            <tr><td>Noise</td><td class="before">Motion alarms that everyone learns to ignore.</td><td class="after">Hold time, frames in a row and a repeat gap per rule, and false-alarm feedback to tune them.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">The backlog</p>
+        <h2>User stories and how we know they are done</h2>
+      </div>
+      <div class="table-wrap backlog">
+        <table>
+          <thead><tr><th scope="col">As a</th><th scope="col">I want … so that …</th><th scope="col">Done when</th></tr></thead>
+          <tbody>
+            <tr><td>Operator</td><td>to see every camera's health on one map, so that I know where to look first.</td><td><ul><li>All cameras are on the map in their area.</li><li>Critical, warning, observation, normal and offline each have their own colour and filter.</li><li>Hovering a camera shows its picture and status.</li></ul></td></tr>
+            <tr><td>Safety admin</td><td>to connect a camera and draw zones on its picture, so that rules watch only the right place.</td><td><ul><li>A stream connects and shows its resolution.</li><li>Areas and lines can be drawn, named, moved and deleted.</li></ul></td></tr>
+            <tr><td>Safety admin</td><td>to create a rule for any of the 11 hazards and tune it, so that alerts are real.</td><td><ul><li>Each hazard has its own settings, such as a speed limit or crowd limit.</li><li>Hold time, frames in a row, confidence and repeat gap can be set.</li></ul></td></tr>
+            <tr><td>Operator</td><td>to get an alert with the snapshot, detection box and confidence, so that I can judge it in one look.</td><td><ul><li>The alert shows camera, zone, time and priority.</li><li>The box sits on what was detected.</li></ul></td></tr>
+            <tr><td>Supervisor</td><td>to review, report or dismiss an alert, so that every incident is closed with a record.</td><td><ul><li>Review, Report and False alarm are one click each.</li><li>Closed alerts keep their snapshot and outcome.</li></ul></td></tr>
+            <tr><td>Supervisor</td><td>people kept out of restricted zones and away from moving vehicles, so that nobody is hurt.</td><td><ul><li>Intrusion, pedestrian and vehicle proximity, and near miss raise alerts on the sample cameras.</li></ul></td></tr>
+            <tr><td>Supervisor</td><td>crowds, gatherings and phone use flagged, so that shift changes and guard posts stay safe.</td><td><ul><li>People count, crowd gathering and phone use raise alerts on the sample cameras.</li></ul></td></tr>
+            <tr><td>Supervisor</td><td>vehicle speeding, long stops and collisions flagged, so that traffic keeps moving safely.</td><td><ul><li>Speeding, dwell time and collision raise alerts on the sample cameras.</li></ul></td></tr>
+            <tr><td>Safety admin</td><td>fire, smoke and spills found early, so that they are contained before they spread.</td><td><ul><li>Fire and smoke and oil or liquid spill raise alerts on the sample cameras.</li></ul></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Screens and detections from the GYT CCTV demo site. The shift times and responses are illustrative; the detections, labels and confidence values are real outputs on sample footage.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var A = [
+    { t: '06:52', id: 'GTE-51', place: 'Main gate · crossing', name: 'Crowd gathering', p: 'P3', img: 'crowd-gathering', f: 'people',
+      saw: '14 people gathered at the crossing, against a limit of 8, for longer than 2 seconds.',
+      told: 'The control room, as an observation.', did: 'The supervisor staggered the shift-change entry at the gate.', gain: 'The crowd thinned before trucks started moving through the crossing.' },
+    { t: '07:30', id: 'GTE-52', place: 'Main gate · guard post', name: 'Phone use', p: 'P3', img: 'phone-use', f: 'people',
+      saw: 'A guard on a phone in a no-phone area, 92% sure.',
+      told: 'The control room.', did: 'The operator called the post on the radio.', gain: 'Attention back on the gate, with no confrontation needed.' },
+    { t: '09:40', id: 'GTE-53', place: 'Main gate · marshalling lane', name: 'Vehicle dwell time', p: 'P3', img: 'vehicle-dwell', f: 'vehicles',
+      saw: '3 vehicles stopped in the marshalling lane for more than 30 seconds.',
+      told: 'The control room and the gate supervisor.', did: 'The gate cleared the lead truck’s paperwork.', gain: 'The queue moved before it backed up onto the road.' },
+    { t: '10:20', id: 'GTE-54', place: 'Main gate · walkway and lane', name: 'Pedestrian and vehicle proximity', p: 'P3', img: 'pedestrian-vehicle', f: 'people',
+      saw: 'A worker within a body height of a moving reach stacker, 92% sure.',
+      told: 'The yard supervisor.', did: 'The supervisor reminded the crew to stay inside the walkway.', gain: 'A near contact became a toolbox talk, not an injury.' },
+    { t: '11:05', id: 'PER-52', place: 'Perimeter · ferry car park', name: 'Intrusion', p: 'P3', img: 'intrusion', f: 'people',
+      saw: 'A person inside a restricted zone of the car park, 76% sure.',
+      told: 'Security.', did: 'A patrol checked the person’s pass.', gain: 'Access confirmed in minutes from a distant, foggy camera.' },
+    { t: '14:15', id: 'SPL-01', place: 'Berth 1 · fuel hose quay', name: 'Oil or liquid spill', p: 'P2', img: 'oil-spill', f: 'site',
+      saw: 'Liquid spreading over the quay deck under the hose, inside the drawn zone.',
+      told: 'The berth supervisor and the safety admin.', did: 'The transfer was stopped and spill booms laid.', gain: 'Contained on the deck, before it reached the water.' },
+    { t: '15:30', id: 'YRD-243', place: 'Container yard · crossing', name: 'Near miss', p: 'P2', img: 'near-miss', f: 'vehicles',
+      saw: 'Two forklifts passing too close at the crossing.',
+      told: 'The yard supervisor.', did: 'The crossing got a stop line and a give-way rule.', gain: 'A collision that did not happen, and a fix before the next one.' },
+    { t: '15:55', id: 'YRD-241', place: 'Car park · lanes', name: 'Vehicle speeding', p: 'P3', img: 'vehicle-speeding', f: 'vehicles',
+      saw: 'A car at 15.7 km/h in a 15 km/h lane.',
+      told: 'The control room.', did: 'The driver was reminded of the limit at the exit.', gain: 'Speed limits enforced without a speed camera.' },
+    { t: '16:40', id: 'YRD-242', place: 'Container yard · lanes', name: 'Vehicle collision', p: 'P1', img: 'vehicle-collision', f: 'vehicles',
+      saw: 'A forklift and a utility vehicle in contact in the yard lanes.',
+      told: 'The yard supervisor, the control room and the safety admin.', did: 'First responders sent; the lane closed.', gain: 'Help on the way within the minute, with the snapshot for the report.' },
+    { t: '22:15', id: 'DCK-82', place: 'Deck 4 · berth', name: 'Fire and smoke', p: 'P1', img: 'fire-smoke', f: 'site',
+      saw: 'Fire and smoke at night on the vessel’s deck, 74 and 77% sure.',
+      told: 'Everyone on shift, at the highest priority.', did: 'The fire team was called and the berth evacuated.', gain: 'Found at night on a camera nobody was watching.' },
+    { t: '23:01', id: 'QUA-133', place: 'Quay apron', name: 'People count', p: 'P3', img: 'people-count', f: 'people',
+      saw: '11 people in the apron area, against a limit of 6.',
+      told: 'The control room.', did: 'The supervisor split the night crew between two cranes.', gain: 'The area limit kept, with no one counting by hand.' }
+  ];
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  // the shift log
+  var log = document.getElementById('log');
+  log.innerHTML = A.map(function (a) {
+    return '<article class="entry" data-f="' + a.f + '"><time>' + a.t + '</time>' +
+      '<div class="body"><div class="meta"><span class="pill ' + a.p.toLowerCase() + '">' + a.p + '</span>' + esc(a.id) + ' · ' + esc(a.place) + '</div>' +
+      '<h3>' + esc(a.name) + '</h3><ul class="flow">' +
+      '<li><b>Saw</b><span>' + esc(a.saw) + '</span></li><li><b>Told</b><span>' + esc(a.told) + '</span></li>' +
+      '<li><b>Did</b><span>' + esc(a.did) + '</span></li></ul><p class="gain">' + esc(a.gain) + '</p></div>' +
+      '<div class="frame"><img src="img/frame-' + a.img + '.webp" alt="' + esc(a.name) + ' detected on ' + esc(a.id) + '" width="1200" height="671" loading="lazy"></div></article>';
+  }).join('');
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+      var f = b.getAttribute('data-f');
+      log.querySelectorAll('.entry').forEach(function (e) { e.hidden = f !== 'all' && e.getAttribute('data-f') !== f; });
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }); }, { threshold: 0.4 });
+    log.querySelectorAll('.entry').forEach(function (e) { io.observe(e); });
+  }
+
+  // the camera wall: six cameras; every few seconds one of them raises the next alert of the shift
+  var tiles = document.getElementById('tiles'), feed = document.getElementById('feed');
+  var start = [0, 5, 7, 3, 9, 1];
+  tiles.innerHTML = start.map(function (k, i) {
+    var a = A[k];
+    return '<div class="tile" data-i="' + i + '"><img src="img/frame-' + a.img + '.webp" alt=""><span class="id">' + a.id + '</span><span class="tc">' + a.t + ':00</span></div>';
+  }).join('');
+  function card(a) {
+    var d = document.createElement('div'); d.className = 'alert';
+    d.innerHTML = '<span class="pri ' + a.p.toLowerCase() + '">' + a.p + '</span><div><strong>' + esc(a.name) + '</strong><span>' + esc(a.id) + ' · ' + esc(a.place) + '</span></div><time>' + a.t + '</time>';
+    feed.insertBefore(d, feed.firstChild);
+    while (feed.children.length > 4) feed.removeChild(feed.lastChild);
+  }
+  // complete at rest: the wall opens with the last three alerts already in the feed
+  [A[8], A[9], A[5]].forEach(card);
+  tiles.children[1].classList.add('alerting');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sec = 0, n = 0;
+  setInterval(function () {
+    sec++;
+    tiles.querySelectorAll('.tc').forEach(function (el, i) { var base = el.textContent.slice(0, 5); el.textContent = base + ':' + String((sec + i * 7) % 60).padStart(2, '0'); });
+    if (reduce || sec % 3) return;
+    var a = A[n % A.length], i = n % 6; n++;
+    var t = tiles.children[i];
+    tiles.querySelectorAll('.tile').forEach(function (x) { x.classList.remove('alerting'); });
+    t.querySelector('img').src = 'img/frame-' + a.img + '.webp';
+    t.querySelector('.id').textContent = a.id;
+    t.querySelector('.tc').textContent = a.t + ':00';
+    void t.offsetWidth; t.classList.add('alerting');
+    card(a);
+  }, 1000);
+})();
+</script>
+</body>
+</html>
