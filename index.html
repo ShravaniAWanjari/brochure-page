@@ -243,6 +243,18 @@ img { max-width: 100%; }
   .backlog td:nth-child(2), .backlog td:nth-child(3) { min-width: 0; }
 }
 @media (hover: none) { .chips button:active { background: var(--ink); color: var(--paper); } }
+
+/* ── user stories as cards ── */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.scard { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: grid; gap: 16px; align-content: start; }
+.scard .who { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.scard .who::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
+.scard h3 { font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.scard p { font-size: 16px; line-height: 1.45; }
+.scard ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.scard .need p { font-weight: 500; }
+@media (max-width: 1024px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -461,21 +473,16 @@ img { max-width: 100%; }
         <p class="eyebrow">The backlog</p>
         <h2>User stories and how we know they are done</h2>
       </div>
-      <div class="table-wrap backlog">
-        <table>
-          <thead><tr><th scope="col">As a</th><th scope="col">I want … so that …</th><th scope="col">Done when</th></tr></thead>
-          <tbody>
-            <tr><td>Operator</td><td>to see every camera's health on one map, so that I know where to look first.</td><td><ul><li>All cameras are on the map in their area.</li><li>Critical, warning, observation, normal and offline each have their own colour and filter.</li><li>Hovering a camera shows its picture and status.</li></ul></td></tr>
-            <tr><td>Safety admin</td><td>to connect a camera and draw zones on its picture, so that rules watch only the right place.</td><td><ul><li>A stream connects and shows its resolution.</li><li>Areas and lines can be drawn, named, moved and deleted.</li></ul></td></tr>
-            <tr><td>Safety admin</td><td>to create a rule for any of the 11 hazards and tune it, so that alerts are real.</td><td><ul><li>Each hazard has its own settings, such as a speed limit or crowd limit.</li><li>Hold time, frames in a row, confidence and repeat gap can be set.</li></ul></td></tr>
-            <tr><td>Operator</td><td>to get an alert with the snapshot, detection box and confidence, so that I can judge it in one look.</td><td><ul><li>The alert shows camera, zone, time and priority.</li><li>The box sits on what was detected.</li></ul></td></tr>
-            <tr><td>Supervisor</td><td>to review, report or dismiss an alert, so that every incident is closed with a record.</td><td><ul><li>Review, Report and False alarm are one click each.</li><li>Closed alerts keep their snapshot and outcome.</li></ul></td></tr>
-            <tr><td>Supervisor</td><td>people kept out of restricted zones and away from moving vehicles, so that nobody is hurt.</td><td><ul><li>Intrusion, pedestrian and vehicle proximity, and near miss raise alerts on the sample cameras.</li></ul></td></tr>
-            <tr><td>Supervisor</td><td>crowds, gatherings and phone use flagged, so that shift changes and guard posts stay safe.</td><td><ul><li>People count, crowd gathering and phone use raise alerts on the sample cameras.</li></ul></td></tr>
-            <tr><td>Supervisor</td><td>vehicle speeding, long stops and collisions flagged, so that traffic keeps moving safely.</td><td><ul><li>Speeding, dwell time and collision raise alerts on the sample cameras.</li></ul></td></tr>
-            <tr><td>Safety admin</td><td>fire, smoke and spills found early, so that they are contained before they spread.</td><td><ul><li>Fire and smoke and oil or liquid spill raise alerts on the sample cameras.</li></ul></td></tr>
-          </tbody>
-        </table>
+      <div class="cards">
+        <article class="scard"><span class="who">Operator</span><div class="need"><h3>What they need</h3><p>To see every camera's health on one map, so that I know where to look first.</p></div><div class="done"><h3>We know it works when</h3><ul><li>All cameras are on the map in their area.</li><li>Critical, warning, observation, normal and offline each have their own colour and filter.</li><li>Hovering a camera shows its picture and status.</li></ul></div></article>
+        <article class="scard"><span class="who">Safety admin</span><div class="need"><h3>What they need</h3><p>To connect a camera and draw zones on its picture, so that rules watch only the right place.</p></div><div class="done"><h3>We know it works when</h3><ul><li>A stream connects and shows its resolution.</li><li>Areas and lines can be drawn, named, moved and deleted.</li></ul></div></article>
+        <article class="scard"><span class="who">Safety admin</span><div class="need"><h3>What they need</h3><p>To create a rule for any of the 11 hazards and tune it, so that alerts are real.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Each hazard has its own settings, such as a speed limit or crowd limit.</li><li>Hold time, frames in a row, confidence and repeat gap can be set.</li></ul></div></article>
+        <article class="scard"><span class="who">Operator</span><div class="need"><h3>What they need</h3><p>To get an alert with the snapshot, detection box and confidence, so that I can judge it in one look.</p></div><div class="done"><h3>We know it works when</h3><ul><li>The alert shows camera, zone, time and priority.</li><li>The box sits on what was detected.</li></ul></div></article>
+        <article class="scard"><span class="who">Supervisor</span><div class="need"><h3>What they need</h3><p>To review, report or dismiss an alert, so that every incident is closed with a record.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Review, Report and False alarm are one click each.</li><li>Closed alerts keep their snapshot and outcome.</li></ul></div></article>
+        <article class="scard"><span class="who">Supervisor</span><div class="need"><h3>What they need</h3><p>People kept out of restricted zones and away from moving vehicles, so that nobody is hurt.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Intrusion, pedestrian and vehicle proximity, and near miss raise alerts on the sample cameras.</li></ul></div></article>
+        <article class="scard"><span class="who">Supervisor</span><div class="need"><h3>What they need</h3><p>Crowds, gatherings and phone use flagged, so that shift changes and guard posts stay safe.</p></div><div class="done"><h3>We know it works when</h3><ul><li>People count, crowd gathering and phone use raise alerts on the sample cameras.</li></ul></div></article>
+        <article class="scard"><span class="who">Supervisor</span><div class="need"><h3>What they need</h3><p>Vehicle speeding, long stops and collisions flagged, so that traffic keeps moving safely.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Speeding, dwell time and collision raise alerts on the sample cameras.</li></ul></div></article>
+        <article class="scard"><span class="who">Safety admin</span><div class="need"><h3>What they need</h3><p>Fire, smoke and spills found early, so that they are contained before they spread.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Fire and smoke and oil or liquid spill raise alerts on the sample cameras.</li></ul></div></article>
       </div>
     </div>
   </section>
