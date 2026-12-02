@@ -224,10 +224,10 @@ img { max-width: 100%; }
   .compare div { padding: 14px; }
   .step { gap: 20px; } .steps { gap: 44px; }
   .step .as { font-size: 15px; }
-  .shot.ui { border: 0; background: none; box-shadow: none; overflow: visible; display: flex; justify-content: center; }
-  .shot.ui picture { display: block; width: min(300px, 82%); }
-  .shot.ui img { width: 100%; height: auto; border-radius: 30px; border: 7px solid var(--ink); box-shadow: 0 24px 50px -22px rgba(20,22,26,.55); background: var(--sheet); }
-  .shot.ui .ring, .shot.ui .tag { display: none; }
+  .shot.ui img { width: 100%; height: auto; }
+  .shot .tag { font-size: 10px; padding: 4px 6px; border-radius: 3px; }
+  .shot .ring { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-width: 1.5px; }
+  .shot .ring::after { inset: 10px; }
   .chips { gap: 8px; margin-bottom: 20px; }
   .log { margin-left: 6px; }
   .entry { padding: 0 0 36px 22px; gap: 16px; }
@@ -333,7 +333,7 @@ img { max-width: 100%; }
             <p class="gain">A dead camera or an open alert stands out among hundreds, without opening a single feed.</p>
           </div>
           <figure class="shot" style="margin:0">
-            <picture><source media="(max-width: 600px)" srcset="img/m-management.webp" width="780" height="1688"><img src="img/camera-management.webp" alt="Camera Management: an aerial map of the terminal with a coloured dot for every camera, totals for online, needing attention and offline, and the five areas listed on the right" width="1600" height="1210" loading="lazy"></picture>
+            <img src="img/camera-management.webp" alt="Camera Management: an aerial map of the terminal with a coloured dot for every camera, totals for online, needing attention and offline, and the five areas listed on the right" width="1600" height="1210" loading="lazy">
             <span class="ring" style="left:42%;top:54%"></span>
             <span class="tag" style="left:46%;top:46%">Critical camera</span>
           </figure>
@@ -351,7 +351,7 @@ img { max-width: 100%; }
             <p class="gain">Setup takes minutes and needs no vendor visit. Change the zone when the work moves.</p>
           </div>
           <figure class="shot" style="margin:0">
-            <picture><source media="(max-width: 600px)" srcset="img/m-setup.webp" width="780" height="1688"><img src="img/camera-setup.webp" alt="Camera setup for the fuel hose quay: a red restricted area drawn over the quay deck under the hose" width="1600" height="1000" loading="lazy"></picture>
+            <img src="img/camera-setup.webp" alt="Camera setup for the fuel hose quay: a red restricted area drawn over the quay deck under the hose" width="1600" height="1000" loading="lazy">
             <span class="ring" style="left:26%;top:60%"></span>
             <span class="tag" style="left:30%;top:52%">Zone drawn on the picture</span>
           </figure>
@@ -370,7 +370,7 @@ img { max-width: 100%; }
             <p class="gain">Fewer false alarms, so alerts are not ignored.</p>
           </div>
           <figure class="shot" style="margin:0">
-            <picture><source media="(max-width: 600px)" srcset="img/m-rules.webp" width="780" height="1688"><img src="img/rules.webp" alt="The rules list: each rule with its hazard, cameras, priority and whether it is on" width="1600" height="1000" loading="lazy"></picture>
+            <img src="img/rules.webp" alt="The rules list: each rule with its hazard, cameras, priority and whether it is on" width="1600" height="1000" loading="lazy">
             <span class="ring" style="left:30%;top:36%"></span>
             <span class="tag" style="left:34%;top:28%">One rule per hazard</span>
           </figure>
@@ -407,7 +407,7 @@ img { max-width: 100%; }
             <p class="gain">A full trail for audits and toolbox talks, without anyone writing it up from memory.</p>
           </div>
           <figure class="shot" style="margin:0">
-            <picture><source media="(max-width: 600px)" srcset="img/m-overview.webp" width="780" height="1688"><img src="img/overview.webp" alt="The overview: open alerts by priority, the latest alerts with their snapshots, and the cameras that need attention" width="1600" height="1000" loading="lazy"></picture>
+            <img src="img/overview.webp" alt="The overview: open alerts by priority, the latest alerts with their snapshots, and the cameras that need attention" width="1600" height="1000" loading="lazy">
             <span class="ring" style="left:22%;top:40%"></span>
             <span class="tag" style="left:26%;top:32%">Open alerts, by priority</span>
           </figure>
