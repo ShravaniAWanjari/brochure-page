@@ -48,7 +48,8 @@
 body { background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--body); }
 .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
-h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; font-weight: 600; }
+h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; font-weight: 500; }
+.stem { margin-left: -.06em; }  /* straight-stemmed first letters (B, E, F ...) carry more side space: pull them onto the label's left edge */
 h3 { font-size: 22px; line-height: 1.2; font-weight: 600; }
 p { margin: 0; }
 .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--signal); }
@@ -209,6 +210,7 @@ img { max-width: 100%; }
   .shot { max-width: 100%; }
 }
 @media (max-width: 600px) {
+  h2 { font-size: 24px; line-height: 1.15; }
   section { padding-block: 44px; }
   .head { margin-bottom: 28px; }
   .hero .wrap { padding-block: 16px 36px; }
@@ -359,7 +361,7 @@ img { max-width: 100%; }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">The workflow</p>
-        <h2>From a camera on the map to a closed alert</h2>
+        <h2 class="stem">From a camera on the map to a closed alert</h2>
         <p class="lede">Five steps. Priya does the first three once per camera; the system and the shift team repeat the last two all day.</p>
       </div>
       <div class="steps">
@@ -463,7 +465,7 @@ img { max-width: 100%; }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">One shift at North Quay</p>
-        <h2>Eleven hazards, eleven alerts, one day</h2>
+        <h2 class="stem">Eleven hazards, eleven alerts, one day</h2>
         <p class="lede">An illustrative shift. Each picture is a real detection made by CCTV Monitoring on a sample camera: the box, the label and the confidence are the system's own.</p>
       </div>
       <div class="chips" role="group" aria-label="Show alerts about">
@@ -480,7 +482,7 @@ img { max-width: 100%; }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">What changes</p>
-        <h2>Before and after CCTV Monitoring</h2>
+        <h2 class="stem">Before and after CCTV Monitoring</h2>
       </div>
       <div class="table-wrap">
         <table>
@@ -502,7 +504,7 @@ img { max-width: 100%; }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Who needs what</p>
-        <h2>Every role has a concern. Each one has an answer.</h2>
+        <h2 class="stem">Every role has a concern. Each one has an answer.</h2>
       </div>
       <div class="bento" id="stories">
         <article class="scard grp og"><span class="who">Operator</span><p class="gtitle">What operators need</p><div class="grows" style="--n:1"><div class="grow"><p class="rowtag">See the whole terminal</p><p class="rneed">To see every camera's health on one map, so that I know where to look first.</p><p class="rsol">The solution</p><ul><li>All cameras are on the map in their area.</li><li>Critical, warning, observation, normal and offline each have their own colour and filter.</li><li>Hovering a camera shows its picture and status.</li></ul></div><div class="grow"><p class="rowtag">Judge an alert at a glance</p><p class="rneed">To get an alert with the snapshot, detection box and confidence, so that I can judge it in one look.</p><p class="rsol">The solution</p><ul><li>The alert shows camera, zone, time and priority.</li><li>The box sits on what was detected.</li></ul></div></div></article>
