@@ -246,9 +246,9 @@ img { max-width: 100%; }
 
 /* ── user stories: bento on desktop and iPad, a carousel on phones ── */
 .bento { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.bento .a { grid-column: 1 / 3; grid-row: 1; } .bento .b { grid-column: 3; grid-row: 1; }
-.bento .c { grid-column: 1; grid-row: 2; } .bento .d { grid-column: 2; grid-row: 2; } .bento .g { grid-column: 3; grid-row: 2; }
-.bento .f { grid-column: 4; grid-row: 1 / 3; }
+.bento .a { grid-column: 1 / 3; grid-row: 1; } .bento .b { grid-column: 3; grid-row: 1; } .bento .c { grid-column: 4; grid-row: 1; }
+.bento .d { grid-column: 1 / 3; grid-row: 2; } .bento .g { grid-column: 3 / 5; grid-row: 2; }
+.bento .f { grid-column: 1 / 5; grid-row: 3; }
 .scard { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 16px; align-content: start; min-width: 0; }
 .scard .who { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .scard .who::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
@@ -257,18 +257,20 @@ img { max-width: 100%; }
 .scard ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
 .scard .need p { font-weight: 500; }
 .scard.single { display: none; }
-.scard.f { background: var(--ink); color: var(--paper); border-color: var(--ink); gap: 14px; }
-.scard.f .who { color: var(--paper); }
-.scard.f .gtitle { font: 600 24px/1.15 var(--display); letter-spacing: -.01em; }
-.scard.f .grow { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--paper) 20%, transparent); }
-.scard.f .rowtag { font: 600 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--signal) 55%, var(--paper)); }
+.scard.f { gap: 18px; }
+.scard.f .gtitle { font: 600 22px/1.2 var(--display); letter-spacing: -.01em; }
+.scard.f .grows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.scard.f .grow { display: grid; gap: 8px; align-content: start; padding: 2px 22px; border-left: 1px solid var(--line); }
+.scard.f .grow:first-child { padding-left: 0; border-left: 0; } .scard.f .grow:last-child { padding-right: 0; }
+.scard.f .rowtag { font: 600 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--signal); }
 .scard.f .rneed { font-size: 15px; line-height: 1.45; font-weight: 500; }
-.scard.f ul { color: color-mix(in srgb, var(--paper) 72%, var(--ink)); font-size: 14px; }
 .dots { display: none; }
 @media (max-width: 1024px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento .a, .bento .f { grid-column: 1 / 3; grid-row: auto; }
   .bento .b, .bento .c, .bento .d, .bento .g { grid-column: auto; grid-row: auto; }
+  .scard.f .grows { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+  .scard.f .grow:nth-child(odd) { padding-left: 0; border-left: 0; } .scard.f .grow:nth-child(even) { padding-right: 0; }
 }
 @media (max-width: 600px) {
   .bento { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: -16px; padding: 4px 16px 6px; }
@@ -503,7 +505,7 @@ img { max-width: 100%; }
         <article class="scard c"><span class="who">Safety admin</span><div class="need"><h3>What they need</h3><p>To connect a camera and draw zones on its picture, so that rules watch only the right place.</p></div><div class="done"><h3>We know it works when</h3><ul><li>A stream connects and shows its resolution.</li><li>Areas and lines can be drawn, named, moved and deleted.</li></ul></div></article>
         <article class="scard d"><span class="who">Safety admin</span><div class="need"><h3>What they need</h3><p>To create a rule for any of the 11 hazards and tune it, so that alerts are real.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Each hazard has its own settings, such as a speed limit or crowd limit.</li><li>Hold time, frames in a row, confidence and repeat gap can be set.</li></ul></div></article>
         <article class="scard g"><span class="who">Safety admin</span><div class="need"><h3>What they need</h3><p>Fire, smoke and spills found early, so that they are contained before they spread.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Fire and smoke and oil or liquid spill raise alerts on the sample cameras.</li></ul></div></article>
-        <article class="scard f"><span class="who">Supervisor</span><p class="gtitle">What supervisors need to keep the site safe</p><div class="grow"><p class="rowtag">Close the loop</p><p class="rneed">To review, report or dismiss an alert, so that every incident is closed with a record.</p><ul><li>Review, Report and False alarm are one click each.</li><li>Closed alerts keep their snapshot and outcome.</li></ul></div><div class="grow"><p class="rowtag">Keep people safe</p><p class="rneed">People kept out of restricted zones and away from moving vehicles, so that nobody is hurt.</p><ul><li>Intrusion, pedestrian and vehicle proximity, and near miss raise alerts on the sample cameras.</li></ul></div><div class="grow"><p class="rowtag">Keep crowds in check</p><p class="rneed">Crowds, gatherings and phone use flagged, so that shift changes and guard posts stay safe.</p><ul><li>People count, crowd gathering and phone use raise alerts on the sample cameras.</li></ul></div><div class="grow"><p class="rowtag">Keep traffic moving</p><p class="rneed">Vehicle speeding, long stops and collisions flagged, so that traffic keeps moving safely.</p><ul><li>Speeding, dwell time and collision raise alerts on the sample cameras.</li></ul></div></article>
+        <article class="scard f"><span class="who">Supervisor</span><p class="gtitle">What supervisors need to keep the site safe</p><div class="grows"><div class="grow"><p class="rowtag">Close the loop</p><p class="rneed">To review, report or dismiss an alert, so that every incident is closed with a record.</p><ul><li>Review, Report and False alarm are one click each.</li><li>Closed alerts keep their snapshot and outcome.</li></ul></div><div class="grow"><p class="rowtag">Keep people safe</p><p class="rneed">People kept out of restricted zones and away from moving vehicles, so that nobody is hurt.</p><ul><li>Intrusion, pedestrian and vehicle proximity, and near miss raise alerts on the sample cameras.</li></ul></div><div class="grow"><p class="rowtag">Keep crowds in check</p><p class="rneed">Crowds, gatherings and phone use flagged, so that shift changes and guard posts stay safe.</p><ul><li>People count, crowd gathering and phone use raise alerts on the sample cameras.</li></ul></div><div class="grow"><p class="rowtag">Keep traffic moving</p><p class="rneed">Vehicle speeding, long stops and collisions flagged, so that traffic keeps moving safely.</p><ul><li>Speeding, dwell time and collision raise alerts on the sample cameras.</li></ul></div></div></article>
         <article class="scard single sup"><span class="who">Supervisor</span><div class="need"><h3>What they need</h3><p>To review, report or dismiss an alert, so that every incident is closed with a record.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Review, Report and False alarm are one click each.</li><li>Closed alerts keep their snapshot and outcome.</li></ul></div></article><article class="scard single sup"><span class="who">Supervisor</span><div class="need"><h3>What they need</h3><p>People kept out of restricted zones and away from moving vehicles, so that nobody is hurt.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Intrusion, pedestrian and vehicle proximity, and near miss raise alerts on the sample cameras.</li></ul></div></article><article class="scard single sup"><span class="who">Supervisor</span><div class="need"><h3>What they need</h3><p>Crowds, gatherings and phone use flagged, so that shift changes and guard posts stay safe.</p></div><div class="done"><h3>We know it works when</h3><ul><li>People count, crowd gathering and phone use raise alerts on the sample cameras.</li></ul></div></article><article class="scard single sup"><span class="who">Supervisor</span><div class="need"><h3>What they need</h3><p>Vehicle speeding, long stops and collisions flagged, so that traffic keeps moving safely.</p></div><div class="done"><h3>We know it works when</h3><ul><li>Speeding, dwell time and collision raise alerts on the sample cameras.</li></ul></div></article>
       </div>
       <div class="dots" id="dots" role="group" aria-label="Story cards"></div>
