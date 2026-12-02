@@ -1,4 +1,4 @@
-# GYT CCTV user story
+# CCTV Monitoring user story
 
 A static page (no build step). Files: `index.html`, `img/`, `.nojekyll`.
 
